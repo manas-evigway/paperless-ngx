@@ -164,13 +164,15 @@ export class DocumentService extends AbstractPaperlessService<Document> {
   }
 
   getPreviewUrl(id: number, original: boolean = false): string {
-    let url = new URL(this.getResourceUrl(id, 'preview'))
-    if (this._searchQuery) url.hash = `#search="${this.searchQuery}"`
-    if (original) {
-      url.searchParams.append('original', 'true')
-    }
-    return url.toString()
+  // Make a full URL
+  const baseUrl = window.location.origin; // e.g., http://localhost:4200
+  let url = new URL(this.getResourceUrl(id, 'preview'), baseUrl);
+  if (this._searchQuery) url.hash = `#search="${this.searchQuery}"`;
+  if (original) {
+    url.searchParams.append('original', 'true');
   }
+  return url.toString();
+}
 
   getThumbUrl(id: number): string {
     return this.getResourceUrl(id, 'thumb')

@@ -68,6 +68,7 @@ dependencies = [
   "tika-client~=0.10.0",
   "tqdm~=4.67.1",
   "watchdog~=6.0",
+  "websockets>=15.0.1",
   "whitenoise~=6.9",
   "whoosh-reloaded>=2.7.5",
   "zxing-cpp~=2.3.0",
